@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clima Local</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <img src="assets/logo.png" alt="logo" class="logo" />
+      <div class="header-text">
+        <h1 id="pageTitle">Clima Local</h1>
+        <p class="subtitle" id="subtitle">Dashboard Interativo</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="themeToggle" class="theme-btn" title="Alternar tema">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="dashboard">
+
+      <div class="card card-clima">
+        <div class="card-top">
+          <h2>Condições do Tempo</h2>
+          <span id="horaClima" class="hora-clima">--:--</span>
+        </div>
+
+        <div class="weather-info">
+          <div class="weather-left">
+            
+            <div class="weather-basic">
+              <h3 id="cityName">Clima Local</h3>
+              <p id="description" class="desc">Aguardando dados...</p>
+            </div>
+          </div>
+
+          <div class="weather-data">
+            <p><strong>Temperatura:</strong> <span id="temperature">-</span></p>
+            <p><strong>Sensação:</strong> <span id="feels_like">-</span></p>
+            <p><strong>Umidade:</strong> <span id="humidity">-</span></p>
+            <p><strong>Vento:</strong> <span id="wind">-</span></p>
+            <p><strong>Pressão:</strong> <span id="pressure">-</span></p>
+            <p><strong>Visibilidade:</strong> <span id="visibility">-</span></p>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button id="btn" class="btn-primary">🔄 Atualizar Clima</button>
+          <button id="btnDefault" class="btn-secondary" title="Forçar cidade padrão">📍 Usar cidade padrão</button>
+        </div>
+
+        <div class="more-data" id="moreData">
+          <h4>Dados detalhados</h4>
+          <div class="grid-two">
+            <div><strong>Latitude:</strong> <span id="coord-lat">-</span></div>
+            <div><strong>Longitude:</strong> <span id="coord-lon">-</span></div>
+            <div><strong>Cidade:</strong> <span id="cityNameDetail">-</span></div> <!-- Novo ID -->
+            <div><strong>País:</strong> <span id="country">-</span></div>
+            <div><strong>Nuvens:</strong> <span id="clouds">-</span></div>
+            <div><strong>Nascer do sol:</strong> <span id="sunrise">-</span></div>
+            <div><strong>Pôr do sol:</strong> <span id="sunset">-</span></div>
+            <div><strong>Timezone (s):</strong> <span id="timezone">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-metrics">
+        <h2>Monitoramento do Servidor</h2>
+        <div class="metrics">
+          <div><strong>IPv6 Cliente:</strong> <span id="ipv6">-</span></div>
+          <div><strong>Latência:</strong> <span id="latency">-</span> ms</div>
+          <div><strong>Total de Requisições:</strong> <span id="clients">-</span></div>
+          <div><strong>Servidor:</strong> <span id="host">-</span></div>
+          <div><strong>Hora Servidor:</strong> <span id="hora">-</span></div>
+        </div>
+      </div>
+
+      <div class="card card-graph">
+        <h2>Latência (ms)</h2>
+        <canvas id="latencyChart"></canvas>
+      </div>
+
+      <div class="card card-log">
+        <h2>Log de Resposta</h2>
+        <pre id="output">Clique em "Atualizar Clima" para visualizar...</pre>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p style="text-align:center;">🌐 Clima 2025 | Autora: Bianca Ribeiro Vidal de Arruda</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
